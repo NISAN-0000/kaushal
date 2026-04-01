@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a56e3d">
+  <title>Ludo Classic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <section id="landingScreen" class="screen active" aria-label="Login screen">
+      <div class="landing page-wrap">
+        <div class="landing-copy card">
+          <div class="cloud-tag">Traditional Board Game</div>
+          <p class="eyebrow">Classic Ludo Experience</p>
+          <h1>Ludo Classic</h1>
+          <p class="tagline">Roll, Move & Win.</p>
+          <p class="lead">
+            A cleaner, more traditional Ludo table with familiar colors, clear lanes
+            and classic turn by turn play against simple bot and real platyers.
+          </p>
+          <div class="sticker-row" aria-hidden="true">
+          </div>
+        </div>
+
+        <div class="landing-art card" aria-hidden="true">
+          <svg viewBox="0 0 420 320" role="img">
+            <rect x="80" y="30" width="260" height="260" rx="12" fill="#2c2c2c" opacity="0.18"></rect>
+            <rect x="86" y="36" width="248" height="248" rx="8" fill="#f3efe6" stroke="#2c2c2c" stroke-width="10"></rect>
+
+            <rect x="98" y="48" width="92" height="92" fill="#5cb85c"></rect>
+            <rect x="230" y="48" width="92" height="92" fill="#f0c74e"></rect>
+            <rect x="98" y="180" width="92" height="92" fill="#d9534f"></rect>
+            <rect x="230" y="180" width="92" height="92" fill="#4da3d9"></rect>
+
+            <rect x="190" y="48" width="40" height="224" fill="#fffdfa"></rect>
+            <rect x="98" y="140" width="224" height="40" fill="#fffdfa"></rect>
+
+            <rect x="98" y="140" width="92" height="40" fill="#5cb85c"></rect>
+            <rect x="190" y="48" width="40" height="92" fill="#f0c74e"></rect>
+            <rect x="230" y="140" width="92" height="40" fill="#4da3d9"></rect>
+            <rect x="190" y="180" width="40" height="92" fill="#d9534f"></rect>
+
+            <polygon points="210,120 250,160 210,200 170,160" fill="#ffffff" stroke="#3a3a3a" stroke-width="2"></polygon>
+            <polygon points="210,120 250,160 170,160" fill="#f0c74e"></polygon>
+            <polygon points="250,160 210,200 210,160" fill="#4da3d9"></polygon>
+            <polygon points="210,200 170,160 210,160" fill="#d9534f"></polygon>
+            <polygon points="170,160 210,120 210,160" fill="#5cb85c"></polygon>
+
+            <rect x="112" y="62" width="64" height="64" rx="4" fill="#fffdfa"></rect>
+            <rect x="244" y="62" width="64" height="64" rx="4" fill="#fffdfa"></rect>
+            <rect x="112" y="194" width="64" height="64" rx="4" fill="#fffdfa"></rect>
+            <rect x="244" y="194" width="64" height="64" rx="4" fill="#fffdfa"></rect>
+
+            <g fill="#19a34a" stroke="#2c2c2c" stroke-width="1.5">
+              <circle cx="128" cy="78" r="8"></circle>
+              <circle cx="160" cy="78" r="8"></circle>
+              <circle cx="128" cy="110" r="8"></circle>
+              <circle cx="160" cy="110" r="8"></circle>
+            </g>
+            <g fill="#f1cf26" stroke="#2c2c2c" stroke-width="1.5">
+              <circle cx="260" cy="78" r="8"></circle>
+              <circle cx="292" cy="78" r="8"></circle>
+              <circle cx="260" cy="110" r="8"></circle>
+              <circle cx="292" cy="110" r="8"></circle>
+            </g>
+            <g fill="#e03c38" stroke="#2c2c2c" stroke-width="1.5">
+              <circle cx="128" cy="210" r="8"></circle>
+              <circle cx="160" cy="210" r="8"></circle>
+              <circle cx="128" cy="242" r="8"></circle>
+              <circle cx="160" cy="242" r="8"></circle>
+            </g>
+            <g fill="#2a61c9" stroke="#2c2c2c" stroke-width="1.5">
+              <circle cx="260" cy="210" r="8"></circle>
+              <circle cx="292" cy="210" r="8"></circle>
+              <circle cx="260" cy="242" r="8"></circle>
+              <circle cx="292" cy="242" r="8"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <div class="login-card card">
+          <h2>Enter The Lobby</h2>
+          <p>Connect with Google to enter the lobby. Guest mode still saves coins and score locally on this device.</p>
+
+          <div class="button-stack">
+            <button class="btn provider google auth-btn" data-provider="Google" aria-label="Continue with Google">
+              <span class="provider-badge google-badge">G</span>
+              Continue with Google
+            </button>
+            <div class="divider">or</div>
+            <button id="guestButton" class="btn outline" aria-label="Play as guest">Play As Guest</button>
+          </div>
+
+          <p id="authSetupHint" class="tiny-note auth-setup-hint">
+            Add your Firebase web app keys in <code>auth-config.js</code>, enable Google in Firebase Authentication, then serve this app from <code>http://localhost</code> or <code>https://</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lobbyScreen" class="screen" aria-label="Lobby screen">
+      <div class="page-wrap lobby">
+        <header class="topbar card">
+          <div class="brand">
+            <div class="brand-mark">LR</div>
+            <div>
+              <h2>Ludo Classic</h2>
+              <p>Game Lobby</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="coin-pill">
+              <span>Coins</span>
+              <strong id="coinBalance">1250</strong>
+            </div>
+            <button id="settingsButton" class="btn soft compact-btn" type="button" aria-label="Open settings">Settings</button>
+            <button id="profileButton" class="profile-chip" aria-label="Edit profile">
+              <div id="profileAvatar" class="avatar">PL</div>
+              <div>
+                <strong id="profileName">Player</strong>
+                <span id="profileMeta">Guest profile</span>
+              </div>
+            </button>
+            <button id="signOutButton" class="btn soft compact-btn" type="button" hidden>Sign Out</button>
+          </div>
+        </header>
+
+        <main class="lobby-grid">
+          <section class="hero card">
+            <p class="eyebrow">Ready To Play</p>
+            <h1>Choose a mode and start a match.</h1>
+            <p id="heroModeChip" class="pill">Quick Play / 2 Players</p>
+            <div class="hero-buddies" aria-hidden="true">
+              <span>Traditional Board</span>
+              <span>Real Ludo Rules</span>
+              <span>2 or 4 Players</span>
+            </div>
+            <button id="playNowButton" class="btn primary big-btn" aria-label="Play now">Play Now</button>
+          </section>
+
+          <section class="modes card">
+            <div class="section-head">
+              <p class="eyebrow">Modes</p>
+              <h3>Select Mode</h3>
+            </div>
+
+            <div class="mode-list">
+              <button class="mode-card selected" data-mode="quick" aria-label="Quick play mode">
+                <span class="mode-icon">2P</span>
+                <strong>Quick Play</strong>
+                <span>2 Players</span>
+              </button>
+              <button class="mode-card" data-mode="classic" aria-label="Classic play mode">
+                <span class="mode-icon">4P</span>
+                <strong>Classic</strong>
+                <span>4 Players</span>
+              </button>
+              <button class="mode-card locked" data-mode="tournament" aria-label="Tournament mode coming soon">
+                <span class="mode-icon">🔒</span>
+                <strong>Tournament</strong>
+                <span>Coming Soon</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="leaderboard card" id="leaderboardSection">
+            <div class="section-head">
+              <p class="eyebrow">Leaderboard</p>
+              <h3>Top Players</h3>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+          </section>
+        </main>
+
+        <nav class="bottom-nav card" aria-label="Lobby navigation">
+          <button class="nav-btn active" data-nav="home">Home</button>
+          <button class="nav-btn" data-nav="play">Play</button>
+          <button class="nav-btn" data-nav="leaderboard">Leaderboard</button>
+          <button class="nav-btn" data-nav="profile">Profile</button>
+          <button class="nav-btn" data-nav="settings">Settings</button>
+        </nav>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen" aria-label="Game screen">
+      <div class="page-wrap game">
+        <header class="topbar card">
+          <div class="brand">
+            <div class="brand-mark">LR</div>
+            <div>
+              <h2>Ludo Board</h2>
+              <p id="matchModeLabel">Quick Play</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="coin-pill">
+              <span>Turn</span>
+              <strong id="turnCounter">1</strong>
+            </div>
+            <button id="leaveGameButton" class="btn outline" aria-label="Leave current game">Leave Game</button>
+          </div>
+        </header>
+
+        <div class="game-grid">
+          <aside class="sidebar">
+            <section class="card panel">
+              <div class="section-head">
+                <p class="eyebrow">Players</p>
+                <h3>Players</h3>
+              </div>
+              <div id="playerCards" class="player-cards"></div>
+            </section>
+
+            <section class="card panel">
+              <div class="section-head">
+                <p class="eyebrow">History</p>
+                <h3>Dice History</h3>
+              </div>
+              <div id="diceHistory" class="history-list"></div>
+            </section>
+          </aside>
+
+          <section class="board-panel">
+            <div class="card match-status">
+              <div>
+                <p class="eyebrow">Current Turn</p>
+                <h2 id="turnTitle">It's your turn!</h2>
+                <p id="turnSubtitle">Roll the dice to begin.</p>
+              </div>
+              <div id="turnPill" class="turn-pill">RED</div>
+            </div>
+
+            <div class="card board-stage">
+              <div id="boardShell" class="board-shell">
+                <img class="board-image" src="svg/board.png" alt="Ludo board" draggable="false">
+                <div id="boardGrid" class="board-grid" aria-hidden="true"></div>
+                <div class="base-panel green"><div class="base-inner green"><span>Green</span></div></div>
+                <div class="base-panel yellow"><div class="base-inner yellow"><span>Yellow</span></div></div>
+                <div class="base-panel red"><div class="base-inner red"><span>Red</span></div></div>
+                <div class="base-panel blue"><div class="base-inner blue"><span>Blue</span></div></div>
+                <div class="center-home" aria-hidden="true"></div>
+                <div id="tokenLayer" class="token-layer"></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="sidebar">
+            <section class="card panel dice-panel">
+              <div class="section-head center">
+                <p class="eyebrow">Dice</p>
+                <h3>Dice</h3>
+              </div>
+
+              <div class="dice-area">
+                <div id="diceCube" class="dice-box" aria-live="polite">
+                  <img class="dice-image" src="svg/diceroll.png" alt="" aria-hidden="true" draggable="false">
+                  <span id="diceValueLabel" class="dice-value">-</span>
+                </div>
+                <div class="timer-text">Turn timer: <strong id="timerText">15</strong>s</div>
+              </div>
+
+              <button id="rollButton" class="btn primary" aria-label="Roll dice">Roll Dice</button>
+            </section>
+
+            <section class="card panel">
+              <div class="section-head">
+                <p class="eyebrow">Feed</p>
+                <h3>Game Updates</h3>
+              </div>
+              <div id="actionFeed" class="feed-list"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="loaderOverlay" class="overlay" aria-hidden="true">
+    <div class="modal-card small">
+      <div class="loader"></div>
+      <h3 id="loaderTitle">Connecting</h3>
+      <p id="loaderText">Preparing your table.</p>
+    </div>
+  </div>
+
+  <div id="usernameModal" class="overlay" aria-hidden="true">
+    <div class="modal-card">
+      <p id="usernameEyebrow" class="eyebrow">Player Name</p>
+      <h3 id="usernameTitle">Choose your name</h3>
+      <p id="usernameCopy">This name appears in the lobby and during matches.</p>
+      <label class="field" for="usernameInput">
+        <span>Display Name</span>
+        <input id="usernameInput" type="text" maxlength="18" placeholder="Player" autocomplete="nickname">
+      </label>
+      <div class="modal-actions">
+        <button id="usernameCancel" class="btn soft">Cancel</button>
+        <button id="usernameConfirm" class="btn primary">Enter Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="overlay" aria-hidden="true">
+    <div class="modal-card settings-card">
+      <div class="settings-header">
+        <div>
+          <p class="eyebrow">Settings</p>
+          <h3>Game Controls</h3>
+        </div>
+        <button id="closeSettingsButton" class="btn soft compact-btn" type="button">Done</button>
+      </div>
+
+      <div class="settings-grid">
+        <section class="settings-panel">
+          <div class="section-head">
+            <p class="eyebrow">Audio</p>
+            <h3>Sound Preferences</h3>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Music</strong>
+              <p>Play a light background loop while the app is open.</p>
+            </div>
+            <button id="musicToggle" class="toggle-pill" type="button" aria-pressed="false">Off</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Dice Roll Sound</strong>
+              <p>Turn the dice sound on or off without muting the rest of the game.</p>
+            </div>
+            <button id="diceSoundToggle" class="toggle-pill" type="button" aria-pressed="false">Off</button>
+          </div>
+        </section>
+
+        <section class="settings-panel">
+          <div class="section-head">
+            <p class="eyebrow">Bot Difficulty</p>
+            <h3>Pick Your Challenge</h3>
+          </div>
+
+          <div class="difficulty-group" role="group" aria-label="Bot difficulty">
+            <button class="difficulty-btn" type="button" data-difficulty="easy" aria-pressed="false">
+              <strong>Easy</strong>
+              <span>Relaxed bot with more random moves.</span>
+            </button>
+            <button class="difficulty-btn" type="button" data-difficulty="normal" aria-pressed="false">
+              <strong>Normal</strong>
+              <span>Balanced play for everyday matches.</span>
+            </button>
+            <button class="difficulty-btn" type="button" data-difficulty="hard" aria-pressed="false">
+              <strong>Hard</strong>
+              <span>Sharper capture choices and safer routes.</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-panel settings-panel-wide">
+          <div class="section-head">
+            <p class="eyebrow">Stores</p>
+            <h3>Mobile Download Options</h3>
+          </div>
+
+          <div class="store-links">
+            <a class="store-badge" href="https://play.google.com/store" target="_blank" rel="noreferrer">
+              <span>Android</span>
+              <strong>Get it on Play Store</strong>
+            </a>
+            <a class="store-badge" href="https://www.apple.com/app-store/" target="_blank" rel="noreferrer">
+              <span>iPhone & iPad</span>
+              <strong>Get it on App Store</strong>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="rewardModal" class="overlay" aria-hidden="true">
+    <div class="modal-card">
+      <p class="eyebrow">Daily Reward</p>
+      <h3>Claim 50 Coins</h3>
+      <p>Your first visit today comes with a small bonus.</p>
+      <div class="reward-box">+50</div>
+      <div class="modal-actions">
+        <button id="claimRewardButton" class="btn primary">Claim Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="leaveModal" class="overlay" aria-hidden="true">
+    <div class="modal-card">
+      <p class="eyebrow">Leave Game</p>
+      <h3>Return to the lobby?</h3>
+      <p>Your current match will be closed without changing wins or losses.</p>
+      <div class="modal-actions">
+        <button id="stayInGameButton" class="btn soft">Stay Here</button>
+        <button id="confirmLeaveButton" class="btn outline">Back to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="winOverlay" class="overlay" aria-hidden="true">
+    <div class="modal-card win-card">
+      <div class="trophy">&#127942;</div>
+      <p class="eyebrow">Match Result</p>
+      <h2 id="winTitle">Player Wins!</h2>
+      <p id="winSubtitle">That was a strong finish.</p>
+      <div class="win-stats">
+        <div><span>Turns</span><strong id="winTurns">0</strong></div>
+        <div><span>Captures</span><strong id="winCaptures">0</strong></div>
+        <div><span>Coins</span><strong id="winCoins">+0</strong></div>
+      </div>
+      <div class="modal-actions center-actions">
+        <button id="playAgainButton" class="btn primary">Play Again</button>
+        <button id="backToLobbyButton" class="btn outline">Back to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastLayer" class="toast-layer" aria-live="polite" aria-atomic="true">
+    <div id="toast" class="toast">
+      <strong id="toastTitle">Update</strong>
+      <span id="toastMessage">Message</span>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="auth-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
